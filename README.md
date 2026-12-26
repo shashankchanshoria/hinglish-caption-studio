@@ -2,7 +2,9 @@
 
 A free, open-source browser tool that turns Hindi / Hinglish reel scripts into reel-ready captions.
 
-> **Status:** v0.1 is ready — script to captions, safe-zone preview and SRT download all work in the browser. A live demo link will be added once GitHub Pages is enabled.
+> **Status:** v0.1 is live — script to captions, safe-zone preview and SRT download all work in the browser.
+>
+> **Try it now:** https://shashankchanshoria.github.io/hinglish-caption-studio/
 
 ## The problem
 
