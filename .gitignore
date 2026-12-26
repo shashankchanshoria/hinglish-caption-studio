@@ -1,0 +1,6 @@
+# Private / local files — never commit these
+.env
+*.key
+*.pem
+.DS_Store
+Thumbs.db
