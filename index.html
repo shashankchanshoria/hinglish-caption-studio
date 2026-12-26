@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hinglish Caption Studio — Hindi Reel Captions + SRT</title>
+<meta name="description" content="Free open-source tool that turns Hindi / Hinglish reel scripts into reel-ready captions with safe-zone preview and SRT download.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">Aa</div>
+    <div>
+      <h1>Hinglish Caption Studio</h1>
+      <p>Hindi / Hinglish script → reel-ready captions + SRT · Free &amp; open source</p>
+    </div>
+  </div>
+  <a class="gh-link" href="https://github.com/shashankchanshoria/hinglish-caption-studio" target="_blank" rel="noopener">GitHub ↗</a>
+</header>
+
+<main class="layout">
+  <!-- Left: script + settings -->
+  <section class="panel">
+    <h2>1 · Apni script paste karo</h2>
+    <textarea id="script" rows="9" placeholder="Yahan apni Hindi ya Hinglish reel script paste karo…&#10;&#10;Example: Ye hai Deeg, Rajasthan ka woh mahal jahan bina bijli ke baarish hoti thi."></textarea>
+    <div class="row">
+      <button id="sampleBtn" class="btn ghost" type="button">Sample script</button>
+      <span id="wordCount" class="muted">0 words</span>
+    </div>
+
+    <h2>2 · Caption settings</h2>
+    <label class="field">
+      <span>Ek caption me kitne words? <strong id="wordsVal">5</strong></span>
+      <input id="wordsPerCaption" type="range" min="3" max="9" value="5">
+    </label>
+    <label class="field">
+      <span>Font size <strong id="fontVal">34</strong></span>
+      <input id="fontSize" type="range" min="22" max="52" value="34">
+    </label>
+    <div class="field">
+      <span>Caption style</span>
+      <div class="style-row" id="styleRow">
+        <button type="button" class="style-chip active" data-style="box">Black box</button>
+        <button type="button" class="style-chip" data-style="yellow">Yellow bold</button>
+        <button type="button" class="style-chip" data-style="plain">Plain white</button>
+      </div>
+    </div>
+
+    <button id="generateBtn" class="btn primary big" type="button">Captions banao ✨</button>
+    <p id="stats" class="muted"></p>
+
+    <h2>3 · Export</h2>
+    <div class="row">
+      <button id="srtBtn" class="btn" type="button" disabled>SRT download</button>
+      <button id="copyBtn" class="btn ghost" type="button" disabled>Captions copy karo</button>
+    </div>
+    <p class="muted small">SRT file Premiere Pro / CapCut me import ho jati hai. Koi account nahi, sab kuch tumhare browser me hota hai.</p>
+  </section>
+
+  <!-- Middle: caption list -->
+  <section class="panel">
+    <h2>Captions <span class="muted small">(text aur time edit kar sakte ho)</span></h2>
+    <div id="captionList" class="caption-list">
+      <p class="muted">Script paste karke “Captions banao” dabao — captions yahan aayenge.</p>
+    </div>
+  </section>
+
+  <!-- Right: phone preview -->
+  <section class="panel preview-panel">
+    <h2>Reel preview · 1080×1920</h2>
+    <div class="phone" id="phone">
+      <div class="safe safe-top">Profile / title area</div>
+      <div class="safe safe-bottom">Caption · buttons area — yahan text mat rakho</div>
+      <div class="safe safe-side"></div>
+      <div id="previewCaption" class="preview-caption style-box">Tumhara caption yahan dikhega</div>
+      <div class="preview-meta"><span id="previewIndex">– / –</span><span id="previewTime"></span></div>
+    </div>
+    <div class="row center">
+      <button id="prevBtn" class="btn ghost" type="button">◀ Pehle</button>
+      <button id="playBtn" class="btn" type="button">▶ Play</button>
+      <button id="nextBtn" class="btn ghost" type="button">Baad me ▶</button>
+    </div>
+    <p class="muted small center">Laal hisse Instagram ke UI se dhak jate hain — caption hamesha beech wale safe hisse me rakho.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Made by <strong>Shashank Chanshoria</strong> · MIT License · Feedback ke liye GitHub par Issue kholo</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
